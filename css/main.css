@@ -1,0 +1,198 @@
+ /* Base styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            transition: margin-right 0.3s ease-in-out; 
+        }
+
+        /* --- Header/Desktop Navigation --- */
+
+        .header {
+            background-color: #333;
+            color: white;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .desktop-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        .desktop-nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            display: block;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .desktop-nav ul li a:hover {
+            background-color: #555;
+        }
+
+        /* --- Mobile Menu & Overlay Setup --- */
+
+        /* The transparent overlay that catches clicks outside the menu */
+        #mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99; /* Below the menu (100) */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        #mobile-menu {
+            /* Fixed position and off-screen by default */
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 75%; /* Set a comfortable width for mobile */
+            max-width: 300px;
+            height: 100%;
+            background-color: #222;
+            color: white;
+            z-index: 100; /* Highest priority */
+            transform: translateX(100%); /* Start completely off-screen to the right */
+            transition: transform 0.3s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: -4px 0 10px ragba(0, 0, 0, 0.3);
+        }
+
+        #mobile-menu ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 50px; /* Space for the close button */
+        }
+
+        #mobile-menu ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 0;
+            display: block;
+            border-bottom: 1px solid #444;
+            transition: background-color 0.3s, padding-left 0.3s;
+        }
+
+        #mobile-menu ul li:last-child a {
+            border-bottom: none;
+        }
+
+        #mobile-menu ul li a:hover {
+            background-color: #444;
+            padding-left: 10px;
+        }
+
+        /* Close Button inside the Menu */
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: white;
+            line-height: 1;
+            padding: 5px;
+            border-radius: 5px;
+            transition: color 0.2s;
+        }
+
+        .close-button:hover {
+            color: #ccc;
+        }
+
+        /* Hamburger Button */
+        .menu-toggle-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: white;
+            font-size: 1.5em;
+        }
+        
+        /* Hamburger icon (lines) styling */
+        .hamburger-icon div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: 0.3s;
+            border-radius: 1px;
+        }
+        
+        /* Icons for state management */
+        .icon-close { display: none; }
+        
+        /* --- Active Menu State (Controlled by JS on the body) --- */
+
+        /* Class added to body when menu is open */
+        .menu-is-open #mobile-menu {
+            transform: translateX(0); /* Slides the menu into view */
+        }
+
+        .menu-is-open #mobile-overlay {
+            opacity: 1;
+            visibility: visible; /* Makes the overlay visible */
+        }
+
+        .main-content {
+          padding: 20px
+        }
+
+        .main-content-center {
+          height: 150vh; 
+          background-color: #f4f4f4; 
+          margin-top: 20px; 
+          padding: 15px; 
+          border-radius: 8px;
+        }
+        
+        /* --- Responsiveness (Media Query) --- */
+        @media screen and (min-width: 769px) {
+            /* Desktop View: Hide mobile elements */
+            .menu-toggle-button {
+                display: none;
+            }
+            #mobile-menu, #mobile-overlay {
+                /* Important: ensure they are completely gone on desktop */
+                display: none !important; 
+            }
+            .desktop-nav {
+                display: block;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            /* Mobile View: Hide desktop elements and show mobile toggle */
+            .desktop-nav {
+                display: none;
+            }
+            .menu-toggle-button {
+                display: block;
+                color: white; 
+            }
+        }

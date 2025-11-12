@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure CSS/JS Responsive Menu, 2025 MMD, 1st Semester</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <!-- Mobile Overlay (Clicking this closes the menu) -->
+    <div id="mobile-overlay"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="logo">
+            <a href="#">Menu</a>
+        </div>
+
+        <!-- Desktop Navigation Links (Visible > 768px) -->
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Recipes</a></li>
+                <li><a href="#">Search</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button (Hamburger) (Visible <= 768px) -->
+        <button id="menu-toggle" class="menu-toggle-button">
+            <div class="hamburger-icon">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </button>
+    </header>
+
+    <!-- Mobile Slide-In Menu (Fixed and initially hidden) -->
+    <nav id="mobile-menu">
+        <span id="close-button" class="close-button" role="button" aria-label="Close Menu">
+            &times; <!-- The 'X' close icon -->
+        </span>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <h1>Pure CSS/JS Responsive Menu</h1>
+        <p>This menu uses standard CSS transitions to slide in from the right on mobile views. Resize your browser width to see the hamburger menu appear!</p>
+        <p>Click the hamburger to open, then click the **&times;** or anywhere on the shaded area to the left to close it.</p>
+        <div class="main-content-center">
+            Content area.
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
